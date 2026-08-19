@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduRide - Student Transportation India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ============================================================
+               CSS VARIABLES & RESET
+            ============================================================ */
+        :root {
+            --saffron: #FF8C1A;
+            --saffron-light: #FFA94D;
+            --saffron-dark: #E67A00;
+            --white: #FFFFFF;
+            --green: #138808;
+            --green-light: #1AA82A;
+            --navy: #0A1A3A;
+            --navy-light: #1A2D5A;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+        }
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+
+        /* ============================================================
+               SCROLLBAR
+            ============================================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--saffron);
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+               UTILITY
+            ============================================================ */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .flex {
+            display: flex;
+            align-items: center;
+        }
+        .flex-col {
+            flex-direction: column;
+        }
+        .justify-between {
+            justify-content: space-between;
+        }
+        .gap-2 {
+            gap: 8px;
+        }
+        .gap-3 {
+            gap: 12px;
+        }
+        .gap-4 {
+            gap: 16px;
+        }
+        .gap-6 {
+            gap: 24px;
+        }
+        .gap-8 {
+            gap: 32px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .w-full {
+            width: 100%;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-success {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+        .badge-warning {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+        .badge-danger {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+        .badge-info {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+        .badge-purple {
+            background: #EDE9FE;
+            color: #6D28D9;
+        }
+        .badge-pink {
+            background: #FCE7F3;
+            color: #BE185D;
+        }
+        .badge-blue {
+            background: #E0F2FE;
+            color: #0369A1;
+        }
+
+        /* ============================================================
+               HEADER / NAV
+            ============================================================ */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--navy);
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        .logo span {
+            color: var(--saffron);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .nav-links li a {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: var(--gray-100);
+            color: var(--navy);
+        }
+        .nav-links li a.active {
+            background: var(--saffron);
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .user-avatar:hover {
+            border-color: var(--saffron);
+            transform: scale(1.05);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            padding: 4px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--navy);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        /* ============================================================
+               HERO SECTION
+            ============================================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 60px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            right: -10%;
+            top: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 140, 26, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content {
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            color: var(--saffron);
+        }
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 28px;
+            max-width: 520px;
+        }
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .hero-badges .badge {
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 12px;
+            padding: 6px 16px;
+        }
+        .hero-badges .badge i {
+            margin-right: 6px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+        }
+        .hero-stats div {
+            text-align: left;
+        }
+        .hero-stats .num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--saffron);
+        }
+        .hero-stats .label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ============================================================
+               SECTION COMMON
+            ============================================================ */
+        .section {
+            padding: 48px 0;
+        }
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        .section-subtitle {
+            color: var(--gray-500);
+            margin-bottom: 28px;
+            font-size: 16px;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* ============================================================
+               VERIFICATION CARD
+            ============================================================ */
+        .verify-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            max-width: 640px;
+            margin: 0 auto 32px;
+        }
+        .verify-card .status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-100);
+            margin-bottom: 20px;
+        }
+        .verify-card .status.verified {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+        .verify-card .status.pending {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+        .verify-card .status i {
+            font-size: 20px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-sm);
+            padding: 32px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .upload-area:hover {
+            border-color: var(--saffron);
+            background: rgba(255, 140, 26, 0.04);
+        }
+        .upload-area i {
+            font-size: 40px;
+            color: var(--gray-400);
+            margin-bottom: 8px;
+        }
+        .upload-area p {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+        .upload-area .highlight {
+            color: var(--saffron);
+            font-weight: 600;
+        }
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .verify-btn {
+            background: var(--saffron);
+            color: white;
+            padding: 12px 32px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            margin-top: 16px;
+            width: 100%;
+        }
+        .verify-btn:hover {
+            background: var(--saffron-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 140, 26, 0.35);
+        }
+        .verify-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ============================================================
+               TABS
+            ============================================================ */
+        .tab-container {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+        }
+
+        .tab-nav {
+            display: flex;
+            border-bottom: 1px solid var(--gray-200);
+            background: var(--gray-50);
+            overflow-x: auto;
+            padding: 0 4px;
+        }
+        .tab-nav button {
+            padding: 16px 24px;
+            background: transparent;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray-500);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-nav button:hover {
+            color: var(--navy);
+            background: rgba(10, 26, 58, 0.04);
+        }
+        .tab-nav button.active {
+            color: var(--saffron);
+            border-bottom-color: var(--saffron);
+            background: rgba(255, 140, 26, 0.06);
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 28px;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+               FORMS
+            ============================================================ */
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--gray-700);
+            margin-bottom: 4px;
+        }
+        .form-group label .required {
+            color: #DC2626;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            background: var(--white);
+            transition: var(--transition);
+            color: var(--gray-900);
+        }
+        .form-control:focus {
+            border-color: var(--saffron);
+            box-shadow: 0 0 0 4px rgba(255, 140, 26, 0.12);
+        }
+        .form-control::placeholder {
+            color: var(--gray-400);
+        }
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364758B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--saffron-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 140, 26, 0.3);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gray-700);
+            padding: 10px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid var(--gray-200);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-outline:hover {
+            border-color: var(--saffron);
+            color: var(--saffron);
+            background: rgba(255, 140, 26, 0.04);
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: white;
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .btn-success:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(19, 136, 8, 0.3);
+        }
+
+        .btn-danger {
+            background: #DC2626;
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        .btn-danger:hover {
+            background: #B91C1C;
+        }
+
+        /* ============================================================
+               BUS GENDER CARDS
+            ============================================================ */
+        .gender-card {
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 2px solid var(--gray-200);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .gender-card:hover {
+            border-color: var(--saffron);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .gender-card.selected {
+            border-color: var(--saffron);
+            background: rgba(255, 140, 26, 0.04);
+            box-shadow: 0 0 0 4px rgba(255, 140, 26, 0.08);
+        }
+        .gender-card .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        .gender-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .gender-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+        .gender-card .tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 100px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+        .gender-card.girls .tag {
+            background: #FCE7F3;
+            color: #BE185D;
+        }
+        .gender-card.boys .tag {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        /* ============================================================
+               BOOKING CARDS
+            ============================================================ */
+        .booking-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .booking-card:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--saffron-light);
+        }
+        .booking-card .info h4 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .booking-card .info p {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 2px;
+        }
+        .booking-card .meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .booking-card .meta .item {
+            font-size: 13px;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .booking-card .meta .item i {
+            color: var(--saffron);
+            width: 16px;
+        }
+
+        /* ============================================================
+               ROUTE CARD (for train/bus results)
+            ============================================================ */
+        .route-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .route-card:hover {
+            border-color: var(--saffron);
+            box-shadow: var(--shadow);
+        }
+        .route-card .route-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .route-card .route-info .stations {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .route-card .route-info .stations .from-to {
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .route-card .route-info .stations .arrow {
+            color: var(--gray-400);
+        }
+        .route-card .route-info .details {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .route-card .route-info .details span {
+            display: inline-block;
+            margin-right: 12px;
+        }
+        .route-card .price {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--navy);
+        }
+        .route-card .price small {
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        /* ============================================================
+               TOAST
+            ============================================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: var(--white);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--saffron);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.4s ease;
+        }
+        .toast.success {
+            border-left-color: var(--green);
+        }
+        .toast.error {
+            border-left-color: #DC2626;
+        }
+        .toast.info {
+            border-left-color: #3B82F6;
+        }
+        .toast i {
+            font-size: 20px;
+        }
+        .toast.success i {
+            color: var(--green);
+        }
+        .toast.error i {
+            color: #DC2626;
+        }
+        .toast.info i {
+            color: #3B82F6;
+        }
+        .toast .msg {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+               MODAL
+            ============================================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            max-width: 560px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: var(--shadow-xl);
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .modal .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .modal .modal-close {
+            background: var(--gray-100);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+        .modal .modal-close:hover {
+            background: var(--gray-200);
+        }
+
+        /* ============================================================
+               RESPONSIVE
+            ============================================================ */
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 16px 24px;
+                border-bottom: 1px solid var(--gray-200);
+                box-shadow: var(--shadow);
+                gap: 4px;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-links li a {
+                padding: 12px 16px;
+                width: 100%;
+                border-radius: var(--radius-sm);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .hero-stats .num {
+                font-size: 22px;
+            }
+
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+            .tab-nav button {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+            .tab-panel {
+                padding: 16px;
+            }
+
+            .booking-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .route-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .route-card .route-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-inner {
+                height: 64px;
+            }
+            .logo {
+                font-size: 18px;
+            }
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+
+            .verify-card {
+                padding: 20px;
+            }
+            .modal {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero {
+                padding: 40px 0 56px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .section {
+                padding: 32px 0;
+            }
+        }
+
+        /* ============================================================
+               EMPTY STATE
+            ============================================================ */
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--gray-500);
+        }
+        .empty-state i {
+            font-size: 48px;
+            color: var(--gray-300);
+            margin-bottom: 12px;
+        }
+        .empty-state h4 {
+            font-size: 18px;
+            color: var(--gray-700);
+            margin-bottom: 4px;
+        }
+
+        /* ============================================================
+               MISC
+            ============================================================ */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .filter-row .form-control {
+            width: auto;
+            min-width: 160px;
+            flex: 1;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--gray-200);
+            margin: 24px 0;
+        }
+
+        .text-muted {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+        .mt-2 {
+            margin-top: 8px;
+        }
+        .mt-4 {
+            margin-top: 16px;
+        }
+        .mt-6 {
+            margin-top: 24px;
+        }
+        .mb-2 {
+            margin-bottom: 8px;
+        }
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+        .fw-700 {
+            font-weight: 700;
+        }
+
+        /* ============================================================
+               FOOTER
+            ============================================================ */
+        .footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 32px 0;
+            margin-top: 16px;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .footer .logo {
+            color: white;
+        }
+        .footer .logo span {
+            color: var(--saffron);
+        }
+        .footer p {
+            font-size: 14px;
+            max-width: 360px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .footer-links a:hover {
+            color: var(--saffron);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* ============================================================
+               SCROLL ANIMATION
+            ============================================================ */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<style>section[id]{display:none!important;}#trainsSection{display:block!important;}.footer{display:block!important;}.header{display:block!important;}</style></head>
+<body>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" id="logoLink">
+                <div class="logo-icon"><i class="fas fa-bus"></i></div>
+                Edu<span>Ride</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-tab="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-tab="verify"><i class="fas fa-id-card"></i> Verify</a></li>
+                <li><a href="#" data-tab="trains"><i class="fas fa-train"></i> Trains</a></li>
+                <li><a href="#" data-tab="buses"><i class="fas fa-bus"></i> Buses</a></li>
+                <li><a href="#" data-tab="bookings"><i class="fas fa-ticket-alt"></i> My Bookings</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="user-avatar" id="userAvatar" title="Student Profile">
+                    <span id="avatarInitials">S</span>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    ============================================================ -->
+    <main>
+
+        <!-- ============================================================
+        HERO
+        ============================================================ -->
+        <section class="hero" id="homeSection">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Safe &amp; Smart Travel <br />for <span>Students</span> of India</h1>
+                    <p>Book trains and buses across cities and states with verified student identity. Gender-segregated buses for safety &amp; comfort.</p>
+                    <div class="hero-badges">
+                        <span class="badge"><i class="fas fa-graduation-cap"></i> Student Only</span>
+                        <span class="badge"><i class="fas fa-route"></i> Intercity &amp; Interstate</span>
+                        <span class="badge"><i class="fas fa-shield-alt"></i> Admit Card Verified</span>
+                        <span class="badge"><i class="fas fa-venus-mars"></i> Separate Buses</span>
+                    </div>
+                    <div class="hero-stats">
+                        <div><div class="num">50K+</div><div class="label">Students Served</div></div>
+                        <div><div class="num">120+</div><div class="label">Cities Connected</div></div>
+                        <div><div class="num">98%</div><div class="label">Satisfaction Rate</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        VERIFICATION SECTION
+        ============================================================ -->
+        <section class="section" id="verifySection" style="display:none;">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Student Verification</h2>
+                        <p class="section-subtitle">Upload your admit card / ID to verify and start booking</p>
+                    </div>
+                </div>
+
+                <div class="verify-card" id="verifyCard">
+                    <div class="status pending" id="verifyStatus">
+                        <i class="fas fa-clock"></i>
+                        <span><strong>Not Verified</strong> — Please upload your admit card to book tickets</span>
+                    </div>
+
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag &amp; drop your admit card or <span class="highlight">browse</span></p>
+                        <p style="font-size:12px; color:var(--gray-400);">Supports JPG, PNG, PDF (Max 5MB)</p>
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf" />
+                    </div>
+
+                    <div id="fileInfo" style="display:none; margin-top:12px; padding:12px; background:var(--gray-100); border-radius:var(--radius-sm);">
+                        <span id="fileName">file.pdf</span>
+                        <button class="btn-danger" style="float:right; padding:4px 12px; font-size:12px;" id="removeFile">Remove</button>
+                    </div>
+
+                    <button class="verify-btn" id="verifyBtn" disabled>
+                        <i class="fas fa-check-circle"></i> Verify Now
+                    </button>
+
+                    <p style="font-size:13px; color:var(--gray-400); margin-top:12px; text-align:center;">
+                        <i class="fas fa-lock"></i> Your document is encrypted &amp; secure
+                    </p>
+                </div>
+
+                <div style="max-width:640px; margin:0 auto;">
+                    <div style="background:var(--gray-100); border-radius:var(--radius); padding:16px 20px; display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-info-circle" style="color:var(--saffron); font-size:20px;"></i>
+                        <p style="font-size:14px; color:var(--gray-600);">
+                            Only verified students can book tickets. Verification is instant and your data is safe with us.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TRAINS SECTION
+        ============================================================ -->
+        <section class="section" id="trainsSection" style="display:none;">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fas fa-train" style="color:var(--saffron);"></i> Train Booking</h2>
+                        <p class="section-subtitle">Book train tickets across India — intercity &amp; interstate</p>
+                    </div>
+                </div>
+
+                <div class="tab-container">
+                    <div class="tab-nav" id="trainTabs">
+                        <button class="active" data-train-tab="search"><i class="fas fa-search"></i> Search</button>
+                        <button data-train-tab="results"><i class="fas fa-list"></i> Results</button>
+                    </div>
+
+                    <!-- Search Panel -->
+                    <div class="tab-panel active" id="trainSearchPanel">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>From <span class="required">*</span></label>
+                                <select class="form-control" id="trainFrom">
+                                    <option value="">Select City</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Guwahati">Guwahati</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To <span class="required">*</span></label>
+                                <select class="form-control" id="trainTo">
+                                    <option value="">Select City</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Guwahati">Guwahati</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Date <span class="required">*</span></label>
+                                <input type="date" class="form-control" id="trainDate" />
+                            </div>
+                            <div class="form-group">
+                                <label>Class</label>
+                                <select class="form-control" id="trainClass">
+                                    <option value="Sleeper">Sleeper</option>
+                                    <option value="3AC">3AC</option>
+                                    <option value="2AC">2AC</option>
+                                    <option value="1AC">1AC</option>
+                                    <option value="Chair Car">Chair Car</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <label style="display:flex; align-items:center; gap:8px; font-weight:500;">
+                                <input type="checkbox" id="trainInterstate" /> <span>Interstate only</span>
+                            </label>
+                        </div>
+                        <button class="btn-primary" id="searchTrainsBtn"><i class="fas fa-search"></i> Search Trains</button>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="tab-panel" id="trainResultsPanel">
+                        <div id="trainResultsList">
+                            <div class="empty-state">
+                                <i class="fas fa-train"></i>
+                                <h4>No trains searched yet</h4>
+                                <p>Search for trains using the form above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        BUSES SECTION
+        ============================================================ -->
+        <section class="section" id="busesSection" style="display:none;">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fas fa-bus" style="color:var(--saffron);"></i> Bus Booking</h2>
+                        <p class="section-subtitle">Safe &amp; comfortable buses — separate for girls &amp; boys</p>
+                    </div>
+                </div>
+
+                <!-- Gender Selection -->
+                <div style="margin-bottom:24px;">
+                    <p style="font-weight:600; margin-bottom:12px;">Select your bus type:</p>
+                    <div class="grid-2" style="max-width:560px;">
+                        <div class="gender-card girls" id="busGenderGirls" data-gender="girls">
+                            <div class="icon">👩‍🎓</div>
+                            <h4>Girls' Bus</h4>
+                            <p>Safe travel for girl students with female staff</p>
+                            <span class="tag"><i class="fas fa-female"></i> Girls Only</span>
+                        </div>
+                        <div class="gender-card boys" id="busGenderBoys" data-gender="boys">
+                            <div class="icon">👨‍🎓</div>
+                            <h4>Boys' Bus</h4>
+                            <p>Comfortable travel for boy students</p>
+                            <span class="tag"><i class="fas fa-male"></i> Boys Only</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-container">
+                    <div class="tab-nav" id="busTabs">
+                        <button class="active" data-bus-tab="search"><i class="fas fa-search"></i> Search</button>
+                        <button data-bus-tab="results"><i class="fas fa-list"></i> Results</button>
+                    </div>
+
+                    <!-- Search Panel -->
+                    <div class="tab-panel active" id="busSearchPanel">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>From <span class="required">*</span></label>
+                                <select class="form-control" id="busFrom">
+                                    <option value="">Select City</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Guwahati">Guwahati</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>To <span class="required">*</span></label>
+                                <select class="form-control" id="busTo">
+                                    <option value="">Select City</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Jaipur">Jaipur</option>
+                                    <option value="Lucknow">Lucknow</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Bhopal">Bhopal</option>
+                                    <option value="Chandigarh">Chandigarh</option>
+                                    <option value="Guwahati">Guwahati</option>
+                                    <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Date <span class="required">*</span></label>
+                                <input type="date" class="form-control" id="busDate" />
+                            </div>
+                            <div class="form-group">
+                                <label>Bus Type</label>
+                                <select class="form-control" id="busType">
+                                    <option value="AC">AC</option>
+                                    <option value="Non-AC">Non-AC</option>
+                                    <option value="Sleeper">Sleeper</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <label style="display:flex; align-items:center; gap:8px; font-weight:500;">
+                                <input type="checkbox" id="busInterstate" /> <span>Interstate only</span>
+                            </label>
+                        </div>
+                        <button class="btn-primary" id="searchBusesBtn"><i class="fas fa-search"></i> Search Buses</button>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="tab-panel" id="busResultsPanel">
+                        <div id="busResultsList">
+                            <div class="empty-state">
+                                <i class="fas fa-bus"></i>
+                                <h4>No buses searched yet</h4>
+                                <p>Select a gender and search for buses above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        MY BOOKINGS SECTION
+        ============================================================ -->
+        <section class="section" id="bookingsSection" style="display:none;">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fas fa-ticket-alt" style="color:var(--saffron);"></i> My Bookings</h2>
+                        <p class="section-subtitle">View and manage all your train &amp; bus tickets</p>
+                    </div>
+                    <button class="btn-outline" id="clearBookingsBtn"><i class="fas fa-trash"></i> Clear All</button>
+                </div>
+
+                <div id="bookingsList">
+                    <div class="empty-state">
+                        <i class="fas fa-ticket-alt"></i>
+                        <h4>No bookings yet</h4>
+                        <p>Book your first train or bus ticket now!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <a href="#" class="logo" style="font-size:20px;">
+                        <div class="logo-icon" style="width:36px;height:36px;font-size:16px;"><i class="fas fa-bus"></i></div>
+                        Edu<span>Ride</span>
+                    </a>
+                    <p style="margin-top:8px;">Safe &amp; verified student transportation across India. Travel with confidence.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" data-tab="home">Home</a>
+                    <a href="#" data-tab="verify">Verify</a>
+                    <a href="#" data-tab="trains">Trains</a>
+                    <a href="#" data-tab="buses">Buses</a>
+                    <a href="#" data-tab="bookings">Bookings</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 EduRide — Student Transportation India. Made with respect for students.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    MODAL
+    ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Booking Confirmed!</h3>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modalBody">
+                <p>Your ticket has been booked successfully.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    TOAST CONTAINER
+    ============================================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // DATA
+        // ============================================================
+        const TRAIN_DATA = [{
+            id: 1,
+            from: 'Delhi',
+            to: 'Mumbai',
+            type: 'interstate',
+            departure: '06:30',
+            arrival: '20:15',
+            duration: '13h 45m',
+            price: 1850,
+            class: 'Sleeper'
+        }, {
+            id: 2,
+            from: 'Delhi',
+            to: 'Mumbai',
+            type: 'interstate',
+            departure: '10:00',
+            arrival: '22:30',
+            duration: '12h 30m',
+            price: 2450,
+            class: '3AC'
+        }, {
+            id: 3,
+            from: 'Bangalore',
+            to: 'Chennai',
+            type: 'intercity',
+            departure: '08:15',
+            arrival: '13:45',
+            duration: '5h 30m',
+            price: 650,
+            class: 'Chair Car'
+        }, {
+            id: 4,
+            from: 'Bangalore',
+            to: 'Chennai',
+            type: 'intercity',
+            departure: '14:30',
+            arrival: '20:00',
+            duration: '5h 30m',
+            price: 850,
+            class: '3AC'
+        }, {
+            id: 5,
+            from: 'Kolkata',
+            to: 'Delhi',
+            type: 'interstate',
+            departure: '07:00',
+            arrival: '22:15',
+            duration: '15h 15m',
+            price: 2100,
+            class: 'Sleeper'
+        }, {
+            id: 6,
+            from: 'Kolkata',
+            to: 'Delhi',
+            type: 'interstate',
+            departure: '11:30',
+            arrival: '02:45',
+            duration: '15h 15m',
+            price: 2800,
+            class: '2AC'
+        }, {
+            id: 7,
+            from: 'Mumbai',
+            to: 'Pune',
+            type: 'intercity',
+            departure: '09:00',
+            arrival: '11:15',
+            duration: '2h 15m',
+            price: 350,
+            class: 'Chair Car'
+        }, {
+            id: 8,
+            from: 'Hyderabad',
+            to: 'Bangalore',
+            type: 'interstate',
+            departure: '05:45',
+            arrival: '14:30',
+            duration: '8h 45m',
+            price: 1200,
+            class: 'Sleeper'
+        }, {
+            id: 9,
+            from: 'Chennai',
+            to: 'Hyderabad',
+            type: 'interstate',
+            departure: '08:30',
+            arrival: '17:15',
+            duration: '8h 45m',
+            price: 1150,
+            class: '3AC'
+        }, {
+            id: 10,
+            from: 'Jaipur',
+            to: 'Delhi',
+            type: 'intercity',
+            departure: '07:15',
+            arrival: '11:30',
+            duration: '4h 15m',
+            price: 480,
+            class: 'Chair Car'
+        }, {
+            id: 11,
+            from: 'Lucknow',
+            to: 'Delhi',
+            type: 'interstate',
+            departure: '06:00',
+            arrival: '14:00',
+            duration: '8h 00m',
+            price: 980,
+            class: 'Sleeper'
+        }, {
+            id: 12,
+            from: 'Guwahati',
+            to: 'Kolkata',
+            type: 'interstate',
+            departure: '09:30',
+            arrival: '23:45',
+            duration: '14h 15m',
+            price: 1650,
+            class: '3AC'
+        }];
+
+        const BUS_DATA = [{
+            id: 101,
+            from: 'Delhi',
+            to: 'Jaipur',
+            type: 'intercity',
+            departure: '08:00',
+            arrival: '13:30',
+            duration: '5h 30m',
+            price: 550,
+            busType: 'AC',
+            gender: 'girls'
+        }, {
+            id: 102,
+            from: 'Delhi',
+            to: 'Jaipur',
+            type: 'intercity',
+            departure: '08:00',
+            arrival: '13:30',
+            duration: '5h 30m',
+            price: 550,
+            busType: 'AC',
+            gender: 'boys'
+        }, {
+            id: 103,
+            from: 'Mumbai',
+            to: 'Pune',
+            type: 'intercity',
+            departure: '09:30',
+            arrival: '12:15',
+            duration: '2h 45m',
+            price: 350,
+            busType: 'Non-AC',
+            gender: 'girls'
+        }, {
+            id: 104,
+            from: 'Mumbai',
+            to: 'Pune',
+            type: 'intercity',
+            departure: '09:30',
+            arrival: '12:15',
+            duration: '2h 45m',
+            price: 350,
+            busType: 'Non-AC',
+            gender: 'boys'
+        }, {
+            id: 105,
+            from: 'Bangalore',
+            to: 'Chennai',
+            type: 'interstate',
+            departure: '07:30',
+            arrival: '14:00',
+            duration: '6h 30m',
+            price: 780,
+            busType: 'AC',
+            gender: 'girls'
+        }, {
+            id: 106,
+            from: 'Bangalore',
+            to: 'Chennai',
+            type: 'interstate',
+            departure: '07:30',
+            arrival: '14:00',
+            duration: '6h 30m',
+            price: 780,
+            busType: 'AC',
+            gender: 'boys'
+        }, {
+            id: 107,
+            from: 'Kolkata',
+            to: 'Bhubaneswar',
+            type: 'interstate',
+            departure: '10:00',
+            arrival: '18:45',
+            duration: '8h 45m',
+            price: 920,
+            busType: 'Sleeper',
+            gender: 'girls'
+        }, {
+            id: 108,
+            from: 'Kolkata',
+            to: 'Bhubaneswar',
+            type: 'interstate',
+            departure: '10:00',
+            arrival: '18:45',
+            duration: '8h 45m',
+            price: 920,
+            busType: 'Sleeper',
+            gender: 'boys'
+        }, {
+            id: 109,
+            from: 'Hyderabad',
+            to: 'Vijayawada',
+            type: 'intercity',
+            departure: '06:15',
+            arrival: '10:30',
+            duration: '4h 15m',
+            price: 480,
+            busType: 'Non-AC',
+            gender: 'girls'
+        }, {
+            id: 110,
+            from: 'Hyderabad',
+            to: 'Vijayawada',
+            type: 'intercity',
+            departure: '06:15',
+            arrival: '10:30',
+            duration: '4h 15m',
+            price: 480,
+            busType: 'Non-AC',
+            gender: 'boys'
+        }, {
+            id: 111,
+            from: 'Delhi',
+            to: 'Chandigarh',
+            type: 'intercity',
+            departure: '11:00',
+            arrival: '16:00',
+            duration: '5h 00m',
+            price: 600,
+            busType: 'AC',
+            gender: 'girls'
+        }, {
+            id: 112,
+            from: 'Delhi',
+            to: 'Chandigarh',
+            type: 'intercity',
+            departure: '11:00',
+            arrival: '16:00',
+            duration: '5h 00m',
+            price: 600,
+            busType: 'AC',
+            gender: 'boys'
+        }];
+
+        // ============================================================
+        // STATE
+        // ============================================================
+        let state = {
+            verified: false,
+            studentName: 'Student',
+            bookings: [],
+            selectedGender: null, // 'girls' | 'boys' | null
+            trainResults: [],
+            busResults: [],
+            bookingIdCounter: 1000,
+        };
+
+        // Load from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('eduride_state');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.verified = parsed.verified || false;
+                    state.studentName = parsed.studentName || 'Student';
+                    state.bookings = parsed.bookings || [];
+                    state.bookingIdCounter = parsed.bookingIdCounter || 1000;
+                    if (state.bookings.length > 0) {
+                        const maxId = Math.max(...state.bookings.map(b => b.id || 0));
+                        if (maxId >= state.bookingIdCounter) state.bookingIdCounter = maxId + 1;
+                    }
+                }
+            } catch (e) { /* ignore */ }
+            updateUIFromState();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('eduride_state', JSON.stringify({
+                    verified: state.verified,
+                    studentName: state.studentName,
+                    bookings: state.bookings,
+                    bookingIdCounter: state.bookingIdCounter,
+                }));
+            } catch (e) { /* ignore */ }
+        }
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const $ = id => document.getElementById(id);
+        const $$ = sel => document.querySelectorAll(sel);
+
+        const dom = {
+            navLinks: $('navLinks'),
+            hamburger: $('hamburger'),
+            userAvatar: $('userAvatar'),
+            avatarInitials: $('avatarInitials'),
+
+            verifyStatus: $('verifyStatus'),
+            uploadArea: $('uploadArea'),
+            fileInput: $('fileInput'),
+            fileInfo: $('fileInfo'),
+            fileName: $('fileName'),
+            removeFile: $('removeFile'),
+            verifyBtn: $('verifyBtn'),
+
+            trainFrom: $('trainFrom'),
+            trainTo: $('trainTo'),
+            trainDate: $('trainDate'),
+            trainClass: $('trainClass'),
+            trainInterstate: $('trainInterstate'),
+            searchTrainsBtn: $('searchTrainsBtn'),
+            trainResultsList: $('trainResultsList'),
+
+            busGenderGirls: $('busGenderGirls'),
+            busGenderBoys: $('busGenderBoys'),
+            busFrom: $('busFrom'),
+            busTo: $('busTo'),
+            busDate: $('busDate'),
+            busType: $('busType'),
+            busInterstate: $('busInterstate'),
+            searchBusesBtn: $('searchBusesBtn'),
+            busResultsList: $('busResultsList'),
+
+            bookingsList: $('bookingsList'),
+            clearBookingsBtn: $('clearBookingsBtn'),
+
+            modalOverlay: $('modalOverlay'),
+            modalTitle: $('modalTitle'),
+            modalBody: $('modalBody'),
+            modalClose: $('modalClose'),
+
+            toastContainer: $('toastContainer'),
+        };
+
+        // ============================================================
+        // NAVIGATION
+        // ============================================================
+        const sections = {
+            home: $('homeSection'),
+            verify: $('verifySection'),
+            trains: $('trainsSection'),
+            buses: $('busesSection'),
+            bookings: $('bookingsSection'),
+        };
+
+        function navigateTo(tab) {
+            // Hide all sections
+            Object.values(sections).forEach(el => el.style.display = 'none');
+            // Show target
+            if (tab === 'home') {
+                sections.home.style.display = 'block';
+            } else if (tab === 'verify') {
+                sections.verify.style.display = 'block';
+            } else if (tab === 'trains') {
+                sections.trains.style.display = 'block';
+            } else if (tab === 'buses') {
+                sections.buses.style.display = 'block';
+            } else if (tab === 'bookings') {
+                sections.bookings.style.display = 'block';
+                renderBookings();
+            }
+
+            // Update nav
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.dataset.tab === tab);
+            });
+
+            // Close mobile menu
+            dom.navLinks.classList.remove('open');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // VERIFICATION
+        // ============================================================
+        let uploadedFile = null;
+
+        dom.uploadArea.addEventListener('click', () => dom.fileInput.click());
+        dom.fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                uploadedFile = file;
+                dom.fileName.textContent = file.name;
+                dom.fileInfo.style.display = 'block';
+                dom.verifyBtn.disabled = false;
+                dom.verifyBtn.textContent = '✅ Verify Now';
+            }
+        });
+
+        dom.removeFile.addEventListener('click', () => {
+            uploadedFile = null;
+            dom.fileInput.value = '';
+            dom.fileInfo.style.display = 'none';
+            dom.verifyBtn.disabled = true;
+            dom.verifyBtn.textContent = '📤 Verify Now';
+        });
+
+        dom.verifyBtn.addEventListener('click', () => {
+            if (!uploadedFile) return;
+            // Simulate verification
+            dom.verifyBtn.disabled = true;
+            dom.verifyBtn.textContent = '⏳ Verifying...';
+            setTimeout(() => {
+                state.verified = true;
+                state.studentName = 'Ananya Sharma'; // demo name
+                saveState();
+                updateUIFromState();
+                dom.verifyStatus.className = 'status verified';
+                dom.verifyStatus.innerHTML =
+                    `<i class="fas fa-check-circle"></i>
+                         <span><strong>Verified ✅</strong> — Welcome, ${state.studentName}! You can now book tickets.</span>`;
+                dom.verifyBtn.textContent = '✅ Verified';
+                dom.verifyBtn.disabled = true;
+                showToast('Verification successful! You can now book tickets.', 'success');
+                // Update avatar
+                dom.avatarInitials.textContent = state.studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+            }, 1800);
+        });
+
+        // ============================================================
+        // TRAINS
+        // ============================================================
+        function getTrainResults() {
+            const from = dom.trainFrom.value;
+            const to = dom.trainTo.value;
+            const date = dom.trainDate.value;
+            const cls = dom.trainClass.value;
+            const interstateOnly = dom.trainInterstate.checked;
+
+            if (!from || !to || !date) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            if (from === to) {
+                showToast('Source and destination cannot be the same', 'error');
+                return;
+            }
+
+            let results = TRAIN_DATA.filter(t =>
+                t.from === from && t.to === to
+            );
+
+            if (interstateOnly) {
+                results = results.filter(t => t.type === 'interstate');
+            }
+            if (cls) {
+                results = results.filter(t => t.class === cls);
+            }
+
+            if (results.length === 0) {
+                showToast('No trains found for this route. Try different cities.', 'info');
+            }
+
+            state.trainResults = results;
+            renderTrainResults(results);
+            // Switch to results tab
+            document.querySelector('[data-train-tab="results"]').click();
+        }
+
+        function renderTrainResults(results) {
+            const container = dom.trainResultsList;
+            if (!results || results.length === 0) {
+                container.innerHTML = `
+                         <div class="empty-state">
+                             <i class="fas fa-train"></i>
+                             <h4>No trains found</h4>
+                             <p>Try adjusting your search criteria.</p>
+                         </div>
+                     `;
+                return;
+            }
+
+            container.innerHTML = results.map(t => `
+                     <div class="route-card" style="margin-bottom:12px;">
+                         <div class="route-info">
+                             <div class="stations">
+                                 <span class="from-to">${t.from}</span>
+                                 <span class="arrow">→</span>
+                                 <span class="from-to">${t.to}</span>
+                             </div>
+                             <div class="details">
+                                 <span><i class="fas fa-clock"></i> ${t.departure} – ${t.arrival}</span>
+                                 <span><i class="fas fa-hourglass-half"></i> ${t.duration}</span>
+                                 <span><i class="fas fa-tag"></i> ${t.class}</span>
+                                 <span class="badge ${t.type === 'interstate' ? 'badge-purple' : 'badge-info'}">${t.type}</span>
+                             </div>
+                         </div>
+                         <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                             <span class="price">₹${t.price} <small>per seat</small></span>
+                             <button class="btn-primary" style="padding:8px 20px; font-size:13px;" onclick="bookTrain(${t.id})">
+                                 <i class="fas fa-ticket-alt"></i> Book
+                             </button>
+                         </div>
+                     </div>
+                 `).join('');
+        }
+
+        function bookTrain(trainId) {
+            if (!state.verified) {
+                showToast('Please verify your student ID first!', 'error');
+                navigateTo('verify');
+                return;
+            }
+            const train = TRAIN_DATA.find(t => t.id === trainId);
+            if (!train) return;
+            const booking = {
+                id: state.bookingIdCounter++,
+                type: 'train',
+                from: train.from,
+                to: train.to,
+                date: dom.trainDate.value || 'Today',
+                details: `${train.class} • ${train.departure} – ${train.arrival}`,
+                price: train.price,
+                status: 'confirmed',
+                bookedAt: new Date().toISOString(),
+                gender: 'mixed',
+                icon: 'fa-train',
+            };
+            state.bookings.push(booking);
+            saveState();
+            renderBookings();
+            showToast(`✅ Train booked: ${train.from} → ${train.to}`, 'success');
+            showModal('Booking Confirmed!', `
+                     <p style="font-size:16px; font-weight:600;">${train.from} → ${train.to}</p>
+                     <p><strong>Class:</strong> ${train.class}</p>
+                     <p><strong>Departure:</strong> ${train.departure} | <strong>Arrival:</strong> ${train.arrival}</p>
+                     <p><strong>Date:</strong> ${dom.trainDate.value || 'Today'}</p>
+                     <p><strong>Price:</strong> ₹${train.price}</p>
+                     <p style="margin-top:12px; color:var(--green);"><i class="fas fa-check-circle"></i> Booking ID: #${booking.id}</p>
+                 `);
+        }
+
+        // ============================================================
+        // BUSES
+        // ============================================================
+        function selectGender(gender) {
+            state.selectedGender = gender;
+            document.querySelectorAll('.gender-card').forEach(el => el.classList.remove('selected'));
+            if (gender === 'girls') dom.busGenderGirls.classList.add('selected');
+            else if (gender === 'boys') dom.busGenderBoys.classList.add('selected');
+            showToast(`Selected ${gender === 'girls' ? "Girls'" : "Boys'"} Bus`, 'info');
+        }
+
+        dom.busGenderGirls.addEventListener('click', () => selectGender('girls'));
+        dom.busGenderBoys.addEventListener('click', () => selectGender('boys'));
+
+        function getBusResults() {
+            if (!state.selectedGender) {
+                showToast('Please select Girls or Boys bus first', 'error');
+                return;
+            }
+            const from = dom.busFrom.value;
+            const to = dom.busTo.value;
+            const date = dom.busDate.value;
+            const busType = dom.busType.value;
+            const interstateOnly = dom.busInterstate.checked;
+
+            if (!from || !to || !date) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            if (from === to) {
+                showToast('Source and destination cannot be the same', 'error');
+                return;
+            }
+
+            let results = BUS_DATA.filter(b =>
+                b.from === from && b.to === to &&
+                b.gender === state.selectedGender
+            );
+
+            if (interstateOnly) {
+                results = results.filter(b => b.type === 'interstate');
+            }
+            if (busType) {
+                results = results.filter(b => b.busType === busType);
+            }
+
+            if (results.length === 0) {
+                showToast(`No ${state.selectedGender} buses found for this route.`, 'info');
+            }
+
+            state.busResults = results;
+            renderBusResults(results);
+            document.querySelector('[data-bus-tab="results"]').click();
+        }
+
+        function renderBusResults(results) {
+            const container = dom.busResultsList;
+            if (!results || results.length === 0) {
+                container.innerHTML = `
+                         <div class="empty-state">
+                             <i class="fas fa-bus"></i>
+                             <h4>No buses found</h4>
+                             <p>Try adjusting your search or select a different gender.</p>
+                         </div>
+                     `;
+                return;
+            }
+
+            const genderLabel = state.selectedGender === 'girls' ? '👩 Girls' : '👨 Boys';
+
+            container.innerHTML = results.map(b => `
+                     <div class="route-card" style="margin-bottom:12px;">
+                         <div class="route-info">
+                             <div class="stations">
+                                 <span class="from-to">${b.from}</span>
+                                 <span class="arrow">→</span>
+                                 <span class="from-to">${b.to}</span>
+                             </div>
+                             <div class="details">
+                                 <span><i class="fas fa-clock"></i> ${b.departure} – ${b.arrival}</span>
+                                 <span><i class="fas fa-hourglass-half"></i> ${b.duration}</span>
+                                 <span><i class="fas fa-bus"></i> ${b.busType}</span>
+                                 <span class="badge ${b.type === 'interstate' ? 'badge-purple' : 'badge-info'}">${b.type}</span>
+                                 <span class="badge ${b.gender === 'girls' ? 'badge-pink' : 'badge-blue'}">${genderLabel}</span>
+                             </div>
+                         </div>
+                         <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                             <span class="price">₹${b.price} <small>per seat</small></span>
+                             <button class="btn-primary" style="padding:8px 20px; font-size:13px;" onclick="bookBus(${b.id})">
+                                 <i class="fas fa-ticket-alt"></i> Book
+                             </button>
+                         </div>
+                     </div>
+                 `).join('');
+        }
+
+        function bookBus(busId) {
+            if (!state.verified) {
+                showToast('Please verify your student ID first!', 'error');
+                navigateTo('verify');
+                return;
+            }
+            const bus = BUS_DATA.find(b => b.id === busId);
+            if (!bus) return;
+            const genderLabel = bus.gender === 'girls' ? "Girls' Bus" : "Boys' Bus";
+            const booking = {
+                id: state.bookingIdCounter++,
+                type: 'bus',
+                from: bus.from,
+                to: bus.to,
+                date: dom.busDate.value || 'Today',
+                details: `${bus.busType} • ${bus.departure} – ${bus.arrival} • ${genderLabel}`,
+                price: bus.price,
+                status: 'confirmed',
+                bookedAt: new Date().toISOString(),
+                gender: bus.gender,
+                icon: 'fa-bus',
+            };
+            state.bookings.push(booking);
+            saveState();
+            renderBookings();
+            showToast(`✅ ${genderLabel} booked: ${bus.from} → ${bus.to}`, 'success');
+            showModal('Bus Booking Confirmed!', `
+                     <p style="font-size:16px; font-weight:600;">${bus.from} → ${bus.to}</p>
+                     <p><strong>Bus Type:</strong> ${bus.busType} • ${genderLabel}</p>
+                     <p><strong>Departure:</strong> ${bus.departure} | <strong>Arrival:</strong> ${bus.arrival}</p>
+                     <p><strong>Date:</strong> ${dom.busDate.value || 'Today'}</p>
+                     <p><strong>Price:</strong> ₹${bus.price}</p>
+                     <p style="margin-top:12px; color:var(--green);"><i class="fas fa-check-circle"></i> Booking ID: #${booking.id}</p>
+                 `);
+        }
+
+        // ============================================================
+        // BOOKINGS
+        // ============================================================
+        function renderBookings() {
+            const container = dom.bookingsList;
+            if (!state.bookings || state.bookings.length === 0) {
+                container.innerHTML = `
+                         <div class="empty-state">
+                             <i class="fas fa-ticket-alt"></i>
+                             <h4>No bookings yet</h4>
+                             <p>Book your first train or bus ticket now!</p>
+                         </div>
+                     `;
+                return;
+            }
+
+            // Sort by date (newest first)
+            const sorted = [...state.bookings].reverse();
+
+            container.innerHTML = sorted.map(b => {
+                const genderBadge = b.gender === 'girls' ? 'badge-pink' : b.gender === 'boys' ? 'badge-blue' :
+                    'badge-info';
+                const genderLabel = b.gender === 'girls' ? '👩 Girls' : b.gender === 'boys' ? '👨 Boys' : '🚻 Mixed';
+                return `
+                         <div class="booking-card" style="margin-bottom:12px;">
+                             <div class="info">
+                                 <h4><i class="fas ${b.icon || 'fa-ticket-alt'}" style="color:var(--saffron);"></i> ${b.from} → ${b.to}</h4>
+                                 <p>${b.details} • <span class="badge ${genderBadge}">${genderLabel}</span></p>
+                                 <p style="font-size:12px; color:var(--gray-400);">Booked: ${new Date(b.bookedAt).toLocaleDateString()}</p>
+                             </div>
+                             <div class="meta">
+                                 <span class="item"><i class="fas fa-calendar"></i> ${b.date}</span>
+                                 <span class="item"><i class="fas fa-rupee-sign"></i> ₹${b.price}</span>
+                                 <span class="badge badge-success"><i class="fas fa-check"></i> ${b.status}</span>
+                                 <span style="font-size:12px; color:var(--gray-400);">#${b.id}</span>
+                                 <button class="btn-danger" onclick="cancelBooking(${b.id})" style="padding:4px 12px; font-size:12px;">
+                                     <i class="fas fa-times"></i> Cancel
+                                 </button>
+                             </div>
+                         </div>
+                     `;
+            }).join('');
+        }
+
+        function cancelBooking(id) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                state.bookings = state.bookings.filter(b => b.id !== id);
+                saveState();
+                renderBookings();
+                showToast('Booking cancelled successfully.', 'info');
+            }
+        }
+
+        dom.clearBookingsBtn.addEventListener('click', () => {
+            if (state.bookings.length === 0) {
+                showToast('No bookings to clear.', 'info');
+                return;
+            }
+            if (confirm('Delete all bookings? This cannot be undone.')) {
+                state.bookings = [];
+                saveState();
+                renderBookings();
+                showToast('All bookings cleared.', 'info');
+            }
+        });
+
+        // ============================================================
+        // MODAL
+        // ============================================================
+        function showModal(title, bodyHTML) {
+            dom.modalTitle.textContent = title;
+            dom.modalBody.innerHTML = bodyHTML;
+            dom.modalOverlay.classList.add('open');
+        }
+
+        dom.modalClose.addEventListener('click', () => dom.modalOverlay.classList.remove('open'));
+        dom.modalOverlay.addEventListener('click', (e) => {
+            if (e.target === dom.modalOverlay) dom.modalOverlay.classList.remove('open');
+        });
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        function showToast(message, type = 'info') {
+            const container = dom.toastContainer;
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                info: 'fa-info-circle',
+            };
+            toast.innerHTML = `
+                     <i class="fas ${icons[type] || icons.info}"></i>
+                     <span class="msg">${message}</span>
+                 `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ============================================================
+        // UPDATE UI FROM STATE
+        // ============================================================
+        function updateUIFromState() {
+            if (state.verified) {
+                dom.verifyStatus.className = 'status verified';
+                dom.verifyStatus.innerHTML =
+                    `<i class="fas fa-check-circle"></i>
+                         <span><strong>Verified ✅</strong> — Welcome, ${state.studentName}! You can now book tickets.</span>`;
+                dom.verifyBtn.textContent = '✅ Verified';
+                dom.verifyBtn.disabled = true;
+                dom.avatarInitials.textContent = state.studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+                dom.fileInfo.style.display = 'none';
+                dom.fileInput.value = '';
+                uploadedFile = null;
+            } else {
+                dom.verifyStatus.className = 'status pending';
+                dom.verifyStatus.innerHTML =
+                    `<i class="fas fa-clock"></i>
+                         <span><strong>Not Verified</strong> — Please upload your admit card to book tickets</span>`;
+                dom.verifyBtn.textContent = '📤 Verify Now';
+                dom.verifyBtn.disabled = true;
+                dom.avatarInitials.textContent = 'S';
+            }
+            renderBookings();
+        }
+
+        // ============================================================
+        // TAB SWITCHING (internal)
+        // ============================================================
+        // Train tabs
+        document.querySelectorAll('[data-train-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-train-tab]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.dataset.trainTab;
+                document.querySelectorAll('#trainsSection .tab-panel').forEach(p => p.classList.remove('active'));
+                if (target === 'search') $('trainSearchPanel').classList.add('active');
+                else if (target === 'results') $('trainResultsPanel').classList.add('active');
+            });
+        });
+
+        // Bus tabs
+        document.querySelectorAll('[data-bus-tab]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-bus-tab]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.dataset.busTab;
+                document.querySelectorAll('#busesSection .tab-panel').forEach(p => p.classList.remove('active'));
+                if (target === 'search') $('busSearchPanel').classList.add('active');
+                else if (target === 'results') $('busResultsPanel').classList.add('active');
+            });
+        });
+
+        // ============================================================
+        // EVENT LISTENERS
+        // ============================================================
+
+        // Navigation
+        document.querySelectorAll('.nav-links a, .footer-links a[data-tab]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tab = a.dataset.tab;
+                if (tab) navigateTo(tab);
+            });
+        });
+
+        // Logo click goes home
+        $('logoLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            navigateTo('home');
+        });
+
+        // Hamburger
+        dom.hamburger.addEventListener('click', () => {
+            dom.navLinks.classList.toggle('open');
+        });
+
+        // Search trains
+        dom.searchTrainsBtn.addEventListener('click', getTrainResults);
+
+        // Search buses
+        dom.searchBusesBtn.addEventListener('click', getBusResults);
+
+        // Enter key on train search
+        dom.trainFrom.addEventListener('keydown', (e) => { if (e.key === 'Enter') getTrainResults(); });
+        dom.trainTo.addEventListener('keydown', (e) => { if (e.key === 'Enter') getTrainResults(); });
+        dom.trainDate.addEventListener('keydown', (e) => { if (e.key === 'Enter') getTrainResults(); });
+
+        // Enter key on bus search
+        dom.busFrom.addEventListener('keydown', (e) => { if (e.key === 'Enter') getBusResults(); });
+        dom.busTo.addEventListener('keydown', (e) => { if (e.key === 'Enter') getBusResults(); });
+        dom.busDate.addEventListener('keydown', (e) => { if (e.key === 'Enter') getBusResults(); });
+
+        // ============================================================
+        // SET DEFAULT DATE
+        // ============================================================
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            dom.trainDate.value = today;
+            dom.busDate.value = today;
+        }
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        loadState();
+        setDefaultDates();
+        navigateTo('home');
+
+        // Highlight home tab on load
+        document.querySelector('.nav-links a[data-tab="home"]')?.classList.add('active');
+
+        console.log('🚍 EduRide — Student Transportation India');
+        console.log('📌 Features: Train & Bus Booking | Student Verification | Gender-Segregated Buses');
+
+        // Make functions globally available for inline onclick
+        window.bookTrain = bookTrain;
+        window.bookBus = bookBus;
+        window.cancelBooking = cancelBooking;
+        window.selectGender = selectGender;
+        window.navigateTo = navigateTo;
+        window.showToast = showToast;
+        window.showModal = showModal;
+    </script>
+</body>
+</html>
